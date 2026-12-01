@@ -1,0 +1,1079 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Fisher Investments Interview Prep</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column; sticky section bar; each question is a label-style card.
+   STAR letters map to CMYK process inks: S=Cyan, T=Magenta, A=Yellow, R=Key (black). */
+:root {
+  --bg: #F3F5F8;
+  --paper: #FFFFFF;
+  --ink: #15202B;
+  --muted: #5B6875;
+  --line: #DCE2E9;
+  --accent: #0A6E91;
+  --accent-soft: #E3F1F7;
+  --c: #0093C9;
+  --m: #C8187A;
+  --y: #A67C00;
+  --k: #15202B;
+  --warn-bg: #FFF4E0;
+  --warn-fg: #7A4B00;
+  --bad-bg: #FCEBEE;
+  --bad-fg: #9B1C35;
+  --ok: #1E7A4C;
+  --ok-bg: #E6F4EC;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0F151B; --paper: #17202A; --ink: #E6ECF2; --muted: #9AA8B6; --line: #2A3643;
+  --accent: #4DB8DE; --accent-soft: #15303D; --c: #3CB9E8; --m: #F0569F; --y: #E5B832; --k: #E6ECF2;
+  --warn-bg: #3A2C12; --warn-fg: #F2C879; --bad-bg: #3A1720; --bad-fg: #F49AAE; --ok: #5BC98D; --ok-bg: #143224; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0F151B; --paper: #17202A; --ink: #E6ECF2; --muted: #9AA8B6; --line: #2A3643;
+  --accent: #4DB8DE; --accent-soft: #15303D; --c: #3CB9E8; --m: #F0569F; --y: #E5B832; --k: #E6ECF2;
+  --warn-bg: #3A2C12; --warn-fg: #F2C879; --bad-bg: #3A1720; --bad-fg: #F49AAE; --ok: #5BC98D; --ok-bg: #143224; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
+.wrap { max-width: 880px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+header.hero { padding-block: 40px 28px; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(30px, 6vw, 46px); line-height: 1.08; margin: 10px 0 12px; text-wrap: balance; }
+.lede { color: var(--muted); max-width: 64ch; margin: 0; }
+.barcode { display: flex; gap: 2px; height: 28px; margin-top: 22px; align-items: stretch; }
+.barcode span { background: var(--ink); opacity: .85; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.facts span { font-family: var(--font-mono); font-size: 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; color: var(--ink); }
+
+nav.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line); }
+nav.bar .wrap { display: flex; gap: 6px; align-items: center; padding-block: 10px; overflow-x: auto; scrollbar-width: thin; }
+nav.bar a { flex: none; font-size: 13px; font-weight: 500; color: var(--muted); text-decoration: none; padding: 6px 9px; border-radius: 6px; white-space: nowrap; }
+nav.bar a:hover, nav.bar a:focus-visible { background: var(--accent-soft); color: var(--accent); outline: none; }
+.toggle { flex: none; margin-left: auto; font-size: 13px; font-weight: 600; color: var(--ink); background: var(--accent-soft); border: 1px solid transparent; padding: 6px 12px; border-radius: 999px; cursor: pointer; font-family: inherit; white-space: nowrap; }
+.toggle[aria-pressed="true"] { background: var(--accent); color: var(--paper); }
+.toggle:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+main { padding-block: 28px 64px; display: grid; gap: 56px; }
+section > h2 { font-family: var(--font-display); font-weight: 700; font-size: 27px; line-height: 1.2; margin: 0 0 6px; text-wrap: balance; }
+section > h2 .sn { font-family: var(--font-mono); font-size: 14px; color: var(--accent); font-weight: 600; margin-right: 8px; vertical-align: 3px; }
+section > .sub { color: var(--muted); margin: 0 0 18px; max-width: 66ch; }
+h3.h { font-family: var(--font-display); font-size: 19px; margin: 24px 0 10px; }
+
+.panel { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+.panel p { margin: 0; }
+.panel p + p { margin-top: 10px; }
+.panel ul, .panel ol { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 6px; }
+
+/* STAR legend */
+.star { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.star div { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 14px; min-width: 0; }
+.star b { font-family: var(--font-display); font-size: 30px; line-height: 1; display: block; }
+.star .pct { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.star p { margin: 6px 0 0; font-size: 14px; }
+.star .ex { color: var(--muted); font-size: 13px; }
+@media (max-width: 660px) { .star { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+@media (max-width: 660px) { .two { grid-template-columns: minmax(0, 1fr); } }
+.do, .dont { border-radius: 12px; padding: 16px 18px; min-width: 0; }
+.do { background: var(--ok-bg); }
+.dont { background: var(--bad-bg); }
+.do h4, .dont h4 { margin: 0 0 6px; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; font-family: var(--font-mono); }
+.do h4 { color: var(--ok); } .dont h4 { color: var(--bad-fg); }
+.do ul, .dont ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 15px; }
+
+.alert { background: var(--warn-bg); color: var(--warn-fg); border-radius: 12px; padding: 16px 20px; }
+.alert ol { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 10px; }
+
+/* Question cards */
+.group { display: grid; gap: 14px; }
+.group + .group { margin-top: 30px; }
+.group-title { font-family: var(--font-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 0; }
+.group-why { margin: -6px 0 0; font-size: 14px; color: var(--muted); }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.card.done { border-color: var(--ok); }
+.q { display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px 10px; }
+.qnum { flex: none; font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 2px 6px; margin-top: 3px; }
+.qtext { flex: 1; min-width: 0; font-weight: 600; font-size: 17px; line-height: 1.4; }
+.qalt { display: block; font-weight: 400; font-size: 13px; color: var(--muted); margin-top: 4px; font-style: italic; }
+.check { flex: none; display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); cursor: pointer; margin-top: 3px; }
+.check input { accent-color: var(--ok); width: 16px; height: 16px; }
+.why { margin: 0 18px 12px; font-size: 14px; color: var(--muted); }
+.why b { color: var(--ink); font-weight: 600; }
+.reveal { display: none; width: calc(100% - 36px); margin: 0 18px 16px; padding: 10px; font: 600 14px var(--font-body); color: var(--accent); background: var(--accent-soft); border: 1px dashed var(--accent); border-radius: 8px; cursor: pointer; }
+.ans { padding: 0 18px 18px; display: grid; gap: 10px; border-top: 1px solid var(--line); padding-top: 14px; }
+body.practice .card:not(.open) .ans { display: none; }
+body.practice .card:not(.open) .reveal { display: block; }
+.row { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: start; }
+.row .l { font-family: var(--font-display); font-weight: 700; font-size: 20px; line-height: 1.3; text-align: center; }
+.row p { margin: 0; }
+.l.S { color: var(--c); } .l.T { color: var(--m); } .l.A { color: var(--y); } .l.R { color: var(--k); }
+.quote { margin: 0; padding: 12px 14px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; }
+.short { margin: 0; font-size: 14px; }
+.short b { font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-right: 6px; }
+.link { font-size: 14px; margin: 0; background: var(--ok-bg); border-radius: 8px; padding: 8px 12px; }
+.link b { color: var(--ok); }
+.avoid { font-size: 14px; margin: 0; background: var(--bad-bg); border-radius: 8px; padding: 8px 12px; }
+.avoid b { color: var(--bad-fg); }
+.fill { font-family: var(--font-mono); font-size: .88em; background: var(--warn-bg); color: var(--warn-fg); padding: 0 4px; border-radius: 4px; }
+
+/* Tables */
+.tbl { overflow-x: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 560px; }
+th, td { text-align: left; vertical-align: top; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+th { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+td:first-child { font-weight: 600; }
+td .story { font-family: var(--font-mono); font-size: 12px; color: var(--accent); white-space: nowrap; }
+
+.vocab { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; }
+.vocab div { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; min-width: 0; }
+.vocab dt { font-family: var(--font-mono); font-weight: 600; font-size: 14px; color: var(--accent); }
+.vocab dd { margin: 4px 0 0; font-size: 14px; }
+.vocab dd i { color: var(--muted); display: block; margin-top: 4px; }
+@media (max-width: 660px) { .vocab { grid-template-columns: minmax(0, 1fr); } }
+
+.stories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.stories div { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; min-width: 0; }
+.stories h4 { margin: 0; font-size: 16px; }
+.stories .where { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.stories p { margin: 6px 0 0; font-size: 14px; }
+.stories .uses { font-size: 13px; color: var(--accent); margin-top: 8px; }
+@media (max-width: 660px) { .stories { grid-template-columns: minmax(0, 1fr); } }
+
+.phrases { display: grid; gap: 12px; }
+.phrases h4 { margin: 0 0 6px; font-size: 15px; }
+.phrases ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.timeline li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+.timeline .when { font-family: var(--font-mono); font-size: 13px; color: var(--accent); font-weight: 600; }
+@media (max-width: 520px) { .timeline li { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+
+.email { white-space: pre-wrap; font-family: var(--font-body); font-size: 15px; margin: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+.copy { margin-top: 10px; font: 600 14px var(--font-body); background: var(--accent); color: var(--paper); border: 0; border-radius: 8px; padding: 9px 16px; cursor: pointer; }
+
+.asks { margin: 0; padding-left: 22px; display: grid; gap: 10px; }
+.asks span { display: block; font-size: 14px; color: var(--muted); }
+.final { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.final label { display: flex; gap: 10px; align-items: flex-start; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; cursor: pointer; }
+.final input { accent-color: var(--ok); width: 18px; height: 18px; margin-top: 3px; flex: none; }
+.progress { font-family: var(--font-mono); font-size: 13px; color: var(--muted); margin: 0 0 12px; font-variant-numeric: tabular-nums; }
+.meter { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; margin-bottom: 14px; }
+.meter i { display: block; height: 100%; background: var(--ok); width: 0; transition: width .3s; }
+footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
+/* Quiz */
+.cta { display: inline-block; margin-top: 18px; font: 600 15px var(--font-body); background: var(--accent); color: var(--paper); text-decoration: none; border-radius: 10px; padding: 11px 18px; }
+.cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+nav.bar a.navq { color: var(--accent); font-weight: 700; }
+.quiz { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+.qz-setup { display: grid; gap: 18px; }
+.qz-label { font-family: var(--font-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: 500 14px var(--font-body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.chip .cnt { font-family: var(--font-mono); font-size: 11px; color: var(--muted); margin-left: 2px; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.chip[aria-pressed="true"] .cnt { color: var(--paper); opacity: .8; }
+.qz-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { font: 600 15px var(--font-body); color: var(--accent); background: var(--accent-soft); border: 1px solid transparent; border-radius: 10px; padding: 10px 16px; cursor: pointer; }
+.btn.primary { background: var(--accent); color: var(--paper); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.qz-note { margin: 0; font-size: 14px; color: var(--muted); }
+.qz-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.okc { color: var(--ok); font-weight: 600; } .noc { color: var(--bad-fg); font-weight: 600; }
+.streak { color: var(--y); font-weight: 600; }
+.qz-meter { margin: 10px 0 16px; }
+.qz-meter i { background: var(--accent); }
+.qz-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.tag, .badge { font-family: var(--font-mono); font-size: 12px; border-radius: 6px; padding: 2px 8px; }
+.tag { background: var(--accent-soft); color: var(--accent); }
+.badge.sim { background: var(--warn-bg); color: var(--warn-fg); }
+.badge.retry { background: var(--bad-bg); color: var(--bad-fg); }
+.qz-q { font-family: var(--font-display); font-size: 21px; line-height: 1.35; margin: 0 0 16px; text-wrap: balance; outline: none; }
+.opts { display: grid; gap: 10px; }
+.opt { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; align-items: start; width: 100%; text-align: left; font: 400 16px/1.45 var(--font-body); color: var(--ink); background: var(--bg); border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 14px; cursor: pointer; transition: border-color .15s; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt .k { font-family: var(--font-mono); font-weight: 600; font-size: 13px; text-align: center; border: 1px solid var(--line); border-radius: 6px; padding: 1px 0; background: var(--paper); }
+.opt:disabled { cursor: default; }
+.opt.correct { background: var(--ok-bg); border-color: var(--ok); }
+.opt.correct .k { background: var(--ok); color: var(--paper); border-color: var(--ok); }
+.opt.wrong { background: var(--bad-bg); border-color: var(--bad-fg); }
+.opt.wrong .k { background: var(--bad-fg); color: var(--paper); border-color: var(--bad-fg); }
+.opt.dim { opacity: .55; }
+.fb { margin-top: 16px; border-radius: 10px; padding: 14px 16px; display: grid; gap: 8px; }
+.fb p { margin: 0; }
+.fb.ok { background: var(--ok-bg); }
+.fb.no { background: var(--bad-bg); }
+.fb-h { font-family: var(--font-display); font-weight: 700; font-size: 18px; }
+.fb.ok .fb-h { color: var(--ok); } .fb.no .fb-h { color: var(--bad-fg); }
+.fb-next { font-size: 14px; font-weight: 600; }
+.fb a { color: var(--accent); }
+.fb .btn { justify-self: start; margin-top: 4px; }
+.qz-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 16px; font-size: 13px; color: var(--muted); }
+.linkbtn { background: none; border: 0; padding: 0; font: 500 13px var(--font-body); color: var(--muted); text-decoration: underline; cursor: pointer; }
+.end-score { font-family: var(--font-display); font-weight: 700; font-size: 52px; line-height: 1; margin: 0; font-variant-numeric: tabular-nums; }
+.end-msg { margin: 6px 0 18px; color: var(--muted); }
+.end-list { list-style: none; padding: 0; margin: 10px 0 18px; display: grid; gap: 8px; }
+.end-list li { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-size: 14px; }
+.end-list li b { display: block; color: var(--ok); font-weight: 600; margin-top: 2px; }
+.ms { display: grid; gap: 10px; }
+.ms-row { display: grid; grid-template-columns: minmax(0, 190px) minmax(0, 1fr) 110px; gap: 12px; align-items: center; font-size: 14px; }
+.ms-row a { color: var(--ink); text-decoration: none; font-weight: 500; }
+.ms-row a:hover { color: var(--accent); }
+.ms-bar { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.ms-bar i { display: block; height: 100%; border-radius: 99px; }
+.ms-val { font-family: var(--font-mono); font-size: 12px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+.ms-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 14px; font-size: 13px; color: var(--muted); }
+@media (max-width: 560px) { .ms-row { grid-template-columns: minmax(0, 1fr) 90px; } .ms-bar { grid-column: 1 / -1; grid-row: 2; } .quiz { padding: 16px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .meter i, .opt { transition: none; } }
+
+[hidden]{display:none!important}
+body{margin:0}
+img{max-width:100%}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+</style>
+</head>
+<body>
+<header class="hero wrap">
+  <div class="eyebrow">Client Service Associate · Heredia · In office</div>
+  <h1>Fisher Investments Interview Prep</h1>
+  <p class="lede">A complete STAR study guide for your interview on Thursday, December 3. Every sample answer is built from your real experience at Western Union and Sykes. Practice out loud, fill in the <span class="fill">[brackets]</span> with your real details, and mark each question as practiced.</p>
+  <div class="facts" aria-label="Role facts">
+    <span>Private clients since 1995</span>
+    <span>High-net-worth U.S. clients</span>
+    <span>Phone + email</span>
+    <span>New Costa Rica office</span>
+    <span>English C1 required</span>
+  </div>
+  <a class="cta" href="#quiz">Start the practice quiz</a>
+  <div class="barcode" id="barcode" aria-hidden="true"></div>
+</header>
+
+<nav class="bar" aria-label="Sections">
+  <div class="wrap">
+    <a href="#quiz" class="navq">Quiz</a>
+    <a href="#plan">Study plan</a>
+    <a href="#star">STAR</a>
+    <a href="#company">Fisher &amp; the role</a>
+    <a href="#fit">Role fit</a>
+    <a href="#stories">Story bank</a>
+    <a href="#opening">Opening</a>
+    <a href="#behavioral">Behavioral</a>
+    <a href="#situational">Situational</a>
+    <a href="#other">Other</a>
+    <a href="#vocab">Vocabulary</a>
+    <a href="#phrases">Phrases</a>
+    <a href="#ask">Ask them</a>
+    <a href="#close">Closing</a>
+    <a href="#day">Interview day</a>
+    <a href="#thanks">Thank-you</a>
+    <a href="#checklist">Checklist</a>
+    <button class="toggle" id="practice" aria-pressed="false" type="button">Practice mode</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section id="quiz">
+  <h2><span class="sn">QUIZ</span>Practice quiz</h2>
+  <p class="sub"><span id="qz-total"></span> multiple-choice questions on STAR, client communication, accuracy and documentation, wealth management vocabulary and interview English. Miss one and you get a similar question right away, and the one you missed comes back later, so you keep practicing the topic until it sticks.</p>
+  <div class="quiz" id="quiz-app"></div>
+  <h3 class="h">Your mastery by topic</h3>
+  <div class="panel" id="quiz-mastery"></div>
+</section>
+
+<section id="plan">
+  <h2><span class="sn">00</span>How to use this guide</h2>
+  <p class="sub">You have Tuesday (holiday) and a little time Wednesday. Study in this order and practice out loud. This role is about talking to clients in English, so speaking practice matters most.</p>
+  <ol class="timeline">
+    <li><span class="when">Tuesday AM</span><span>Read sections 01–04: STAR, Fisher and the role, the role fit map and the story bank. Write down the real details of each story.</span></li>
+    <li><span class="when">Tuesday PM</span><span>Read every answer in 05–06 once. Then turn on <strong>Practice mode</strong>, answer each question out loud, and only then reveal the sample. Keep each answer under 2 minutes. Do the quiz twice.</span></li>
+    <li><span class="when">Wednesday</span><span>15–20 minutes only: your pitch (Q1), the five key stories, the situational table and the vocabulary. Pick 3 questions to ask them.</span></li>
+    <li><span class="when">Thursday AM</span><span>Only review: Q1, Q2, Q7 and the Interview day section. Speak English for 10 minutes to warm up.</span></li>
+  </ol>
+</section>
+
+<section id="star">
+  <h2><span class="sn">01</span>How STAR works</h2>
+  <p class="sub">Behavioral questions start with "Tell me about a time when…". Answer with one real story in four parts. Spend most of the time on what <strong>you</strong> did, and always finish with a result.</p>
+  <div class="star">
+    <div><b class="l S">S</b><span class="pct">~15% · 15 sec</span><p><strong>Situation.</strong> Where, when, the context in 1–2 sentences.</p><p class="ex">"At Western Union, on the Reinstatement team…"</p></div>
+    <div><b class="l T">T</b><span class="pct">~10% · 10 sec</span><p><strong>Task.</strong> What you were responsible for.</p><p class="ex">"My responsibility was to…"</p></div>
+    <div><b class="l A">A</b><span class="pct">~60% · 60 sec</span><p><strong>Action.</strong> 3–4 specific steps you took. Say "I", not "we".</p><p class="ex">"First I… Then I… Finally I…"</p></div>
+    <div><b class="l R">R</b><span class="pct">~15% · 15 sec</span><p><strong>Result.</strong> The outcome with a number, plus what you learned.</p><p class="ex">"As a result… I learned…"</p></div>
+  </div>
+  <div class="two">
+    <div class="do"><h4>Do</h4><ul>
+      <li>Use one specific, real situation, not "usually I…"</li>
+      <li>Put numbers in the result: days, requests a day, response time</li>
+      <li>Use action verbs: listened, explained, coordinated, verified, followed up, resolved</li>
+      <li>Connect the story to Fisher's clients in the last sentence</li>
+      <li>Pause 2–3 seconds to think. That's normal.</li>
+    </ul></div>
+    <div class="dont"><h4>Avoid</h4><ul>
+      <li>Talking about the team without saying what you did</li>
+      <li>Stories without an ending or result</li>
+      <li>Blaming customers, coworkers or Western Union</li>
+      <li>Answers longer than 2.5 minutes</li>
+      <li>Inventing numbers. Say "approximately" if you estimate.</li>
+      <li>Sharing confidential customer or investigation details</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="company">
+  <h2><span class="sn">02</span>Fisher Investments and the role</h2>
+  <p class="sub">Most of this comes from the job posting. Spend 10 minutes on fisherinvestments.com and fishercareers.com before the interview and write down one thing that caught your attention.</p>
+  <div class="panel">
+    <ul>
+      <li><strong>Who they are:</strong> an independent investment adviser founded by Ken Fisher. Since 1995 they have specialized in serving <strong>high-net-worth private clients</strong>, mostly in the United States. They manage client portfolios; the client's money is held at large brokerage firms that act as <strong>custodians</strong>.</li>
+      <li><strong>Costa Rica:</strong> a <strong>new office in Heredia</strong>. You'd be one of the first employees, so they want people who will grow with the office.</li>
+      <li><strong>Their purpose (use these words):</strong> "bettering the investment universe", "unmatched service", "treat candidates like clients: with care", "it's the people that make the Fisher purpose possible".</li>
+      <li><strong>They train you:</strong> in-depth training on financial markets and a mentor (an experienced CSA). They hire from all backgrounds, so you don't need to be a finance expert. Show you want to learn.</li>
+      <li><strong>Benefits they highlight:</strong> 100% paid supplemental health plan, retirement contribution and match up to 6%, life insurance, 15 days of vacation plus up to 10 holidays, training and educational support.</li>
+    </ul>
+  </div>
+  <h3 class="h">The role in one sentence</h3>
+  <div class="panel"><p>You are the operational expert for U.S. clients: you talk to them by phone and email, open and clear their accounts, solve documentation and transfer issues with the custodians, and coordinate with portfolio management, sales and service so every request is done right and on time.</p></div>
+  <h3 class="h">Why your profile fits (say this in your own words)</h3>
+  <div class="panel"><p>You've spent your career in <strong>financial services client operations</strong>: at Sykes you talked to U.S. customers by phone every day; at Western Union you were the first point of contact by email, managed requests from intake to resolution with other departments, and in KYC you reviewed documentation for completeness and compliance. Account opening and documentation issues at Fisher are the same skills with a different product.</p></div>
+</section>
+
+<section id="fit">
+  <h2><span class="sn">03</span>Role fit map</h2>
+  <p class="sub">Each part of the posting, the evidence from your CV, and the question where you'll prove it. If you can explain this table, you can answer almost anything.</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>They need</th><th>Your evidence</th><th>Story</th></tr></thead>
+      <tbody id="g-fit"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="stories">
+  <h2><span class="sn">04</span>Your story bank</h2>
+  <p class="sub">Nine core stories. Write them down with real details before practicing. One good story can answer three or four different questions.</p>
+  <div class="stories" id="g-stories"></div>
+</section>
+
+<section id="opening">
+  <h2><span class="sn">05</span>Opening questions</h2>
+  <p class="sub">These come first and set the first impression. Practice them until they sound natural, not memorized.</p>
+  <div class="group" id="g-opening"></div>
+</section>
+
+<section id="behavioral">
+  <h2><span class="sn">06</span>STAR behavioral questions</h2>
+  <p class="sub">The core of the interview, organized by what the posting asks for. Each card shows what the interviewer is really evaluating. Turn on Practice mode to hide answers and test yourself.</p>
+  <div id="g-behavioral"></div>
+</section>
+
+<section id="situational">
+  <h2><span class="sn">07</span>Situational questions</h2>
+  <p class="sub">"What would you do if…?" These test judgment with clients. Use this structure: <strong>1) listen and acknowledge, 2) check the facts and the procedure, 3) coordinate internally, 4) give the client a clear next step and time, 5) follow up and document.</strong></p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Scenario</th><th>Strong answer</th></tr></thead>
+      <tbody id="g-situational"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="other">
+  <h2><span class="sn">08</span>Other common questions</h2>
+  <p class="sub">Not STAR, but they come up in almost every interview. Short, confident answers.</p>
+  <div class="group" id="g-other"></div>
+</section>
+
+<section id="vocab">
+  <h2><span class="sn">09</span>Wealth management vocabulary</h2>
+  <p class="sub">They'll train you on all of this, but knowing a few terms shows real interest. Each one includes a sentence you could use.</p>
+  <dl class="vocab" id="g-vocab"></dl>
+</section>
+
+<section id="phrases">
+  <h2><span class="sn">10</span>Useful English phrases</h2>
+  <p class="sub">For the interview and for client calls. English C1 is required, so speak slowly and clearly.</p>
+  <div class="panel phrases">
+    <div><h4>To buy time</h4><ul>
+      <li>"That's a great question. Let me think of a good example."</li>
+      <li>"Give me a second to pick the best example."</li>
+    </ul></div>
+    <div><h4>When you didn't understand</h4><ul>
+      <li>"Could you repeat the question, please?"</li>
+      <li>"Just to make sure I understand, are you asking about…?"</li>
+    </ul></div>
+    <div><h4>To structure your answer</h4><ul>
+      <li>"Let me give you a specific example from Western Union."</li>
+      <li>"The situation was… My responsibility was… What I did was… As a result…"</li>
+    </ul></div>
+    <div><h4>Client service on the phone</h4><ul>
+      <li>"I completely understand how important this is for you."</li>
+      <li>"Let me confirm I have the details right…"</li>
+      <li>"Here's what I'll do next, and I'll update you by [time]."</li>
+    </ul></div>
+    <div><h4>When you lack experience</h4><ul>
+      <li>"I haven't worked with investment accounts yet, but I've handled financial accounts and documentation for ten years."</li>
+      <li>"I'm looking forward to the training on financial markets."</li>
+    </ul></div>
+    <div><h4>To check your answer landed</h4><ul>
+      <li>"Does that answer your question, or would you like more detail?"</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="ask">
+  <h2><span class="sn">11</span>Questions to ask them</h2>
+  <p class="sub">Always ask two or three. Never say "No, I don't have questions". Pick the ones that weren't answered during the interview.</p>
+  <ol class="asks">
+    <li>"What does a typical day look like for a CSA, and how is the time split between phone, email and operational tasks?"<span>Shows you're picturing yourself in the job.</span></li>
+    <li>"How is the training and mentoring program structured in the first months?"<span>Shows you want to learn. The posting highlights it.</span></li>
+    <li>"How do you measure success for a CSA in the first 3 to 6 months?"<span>Shows you care about results.</span></li>
+    <li>"Since this is a new office, how will the Costa Rica team work with the U.S. teams?"<span>Shows interest in being part of the new office.</span></li>
+    <li>"What are the most common documentation or transfer issues clients have?"<span>Helps you understand the real work.</span></li>
+    <li>"What growth paths have CSAs followed at Fisher?"<span>The posting calls it a jumping-off point in finance.</span></li>
+    <li>"What are the next steps in the process?"<span>Always ask this one last.</span></li>
+  </ol>
+</section>
+
+<section id="close">
+  <h2><span class="sn">12</span>Your closing statement</h2>
+  <p class="sub">When they ask "Is there anything else you'd like to add?", don't say no. Use 30 seconds to summarize why you fit.</p>
+  <p class="quote">"Thank you for your time. I'm very excited about this opportunity. I've spent more than ten years in financial services: talking to U.S. customers by phone at Sykes, and at Western Union being the point of contact for clients, solving documentation issues and coordinating with other departments until every request was done right and on time. I'd love to bring that experience to Fisher's clients, learn about investing, and grow with the new Costa Rica office."</p>
+</section>
+
+<section id="day">
+  <h2><span class="sn">13</span>Interview day</h2>
+  <ol class="timeline">
+    <li><span class="when">Wednesday</span><span>Confirm the time, the format (video or in person) and the interviewer's name. Prepare clothes (business casual or formal, it's finance), CV, notebook and pen.</span></li>
+    <li><span class="when">If on video</span><span>Test camera, microphone and internet. Quiet room, neutral background, light in front of you. Look at the camera when you speak.</span></li>
+    <li><span class="when">If in person</span><span>Plan the route to the Fisher office in Heredia and allow extra time for traffic. Arrive 10 minutes early, bring your ID.</span></li>
+    <li><span class="when">−30 min</span><span>Read your pitch out loud once. Speak English to warm up. Drink water.</span></li>
+    <li><span class="when">During</span><span>Smile, speak slowly and clearly, with energy: they want someone engaging on the phone. It's OK to take short notes and to pause before answering. Use the interviewer's name.</span></li>
+    <li><span class="when">Within 24 h</span><span>Send the thank-you email below.</span></li>
+  </ol>
+</section>
+
+<section id="thanks">
+  <h2><span class="sn">14</span>Thank-you email</h2>
+  <p class="sub">Send it within 24 hours. Replace the parts in brackets.</p>
+  <pre class="email" id="email">Subject: Thank you – Client Service Associate interview
+
+Dear [Interviewer's name],
+
+Thank you for taking the time to meet with me today about the Client Service Associate position. I enjoyed learning more about Fisher Investments and [something specific you discussed].
+
+Our conversation confirmed my interest in the role. My experience serving clients by phone and email, resolving documentation issues and coordinating with internal teams in financial services would allow me to contribute to the new Costa Rica office and to Fisher's clients.
+
+Please let me know if you need any additional information. I look forward to hearing about the next steps.
+
+Best regards,
+Tomás Sandi
++506 8601 8528</pre>
+  <button class="copy" id="copyEmail" type="button">Copy email</button>
+</section>
+
+<section id="checklist">
+  <h2><span class="sn">15</span>Preparation checklist</h2>
+  <p class="progress" id="progress"></p>
+  <div class="meter"><i id="meter"></i></div>
+  <ul class="final" id="g-final"></ul>
+</section>
+
+<section>
+  <div class="panel">
+    <p><strong>If you only have time for five stories, master these:</strong> Q8 difficult client, Q10 explaining something complex, Q13 a documentation problem, Q16 a request involving other departments and Q20 a setback you learned from. Together they cover what Fisher wants: communication, accuracy, coordination and resilience.</p>
+  </div>
+</section>
+
+</main>
+<footer class="wrap">Your practice progress and checklist are saved in this browser only.</footer>
+
+<script>
+const F = s => s.replace(/\[([^\]]+)\]/g, '<span class="fill">[$1]</span>');
+
+const fit = [
+  ["Communicate with U.S. clients by phone", "2+ years supporting AT&T customers in the U.S. by phone, in English (Sykes)", "Q8, Q10"],
+  ["Communicate with clients by email", "First point of contact handling a high daily volume of client emails (WU Reinstatement)", "Q9, Q11"],
+  ["Engaging, connect with a wide array of audiences", "Clients across the U.S. and Latin America, in English, Spanish and Portuguese", "Q1, Q12"],
+  ["Coordinate requests with multiple internal departments", "Liaison between clients and internal departments, from intake to final decision", "Q16, Q17"],
+  ["Establish and clear accounts", "KYC: verified ID and supporting documents to open and maintain customer profiles", "Q13, Q14"],
+  ["Resolve documentation issues", "Identified missing or inconsistent documents and requested corrections by procedure", "Q13, Q15"],
+  ["Resolve transfer issues", "10 years in money transfer operations; investigated and resolved transfer cases", "Q14, Q18"],
+  ["Quality of work while sticking to a timeline", "Maker-checker reviews; daily caseload with deadlines in the FIU", "Q15, Q19"],
+  ["Overcome challenges and learn from setbacks", "Moved across three teams and learned new systems and regulations each time", "Q20, Q21"],
+  ["Team-oriented, open environment", "Shared knowledge and checklists with peers; mentored new colleagues", "Q22"],
+  ["English C1", "English C1, full professional proficiency; daily work in English for 12 years", "Q1"],
+  ["Finance background (not required, they train)", "10 years in financial services; BBA with finance coursework; data studies", "Q5, Q6"],
+  ["Discretion with sensitive client information", "AML/KYC work with confidential data and strict policies", "Q23"]
+];
+
+const stories = [
+  { t: "The upset client", w: "WU · Reinstatement", d: "A client upset about a blocked account who urgently needed to send money. You acknowledged, acted internally and updated them regularly.", u: "Difficult client · Empathy · Follow-up" },
+  { t: "The phone call", w: "Sykes · AT&T", d: "A U.S. customer on the phone with a technical problem you solved step by step, explaining it simply. Details: [the problem].", u: "Phone skills · Explaining · Patience" },
+  { t: "The bad-news email", w: "WU · Reinstatement", d: "A denied request you communicated in writing, clearly and courteously, with next steps.", u: "Written communication · Saying no" },
+  { t: "The incomplete documents", w: "WU · KYC", d: "A profile with missing or inconsistent documents. You didn't approve it, requested what was missing and kept the case moving.", u: "Documentation issues · Accuracy · Procedure" },
+  { t: "The stuck request", w: "WU · Reinstatement", d: "A request waiting on another department. How you followed up and kept the client informed until it closed.", u: "Coordination · Ownership" },
+  { t: "The error you caught", w: "WU · FIU maker-checker", d: "A discrepancy in a peer's case that you found, verified and returned for correction.", u: "Attention to detail · Quality" },
+  { t: "The heavy day", w: "WU · FIU", d: "A full caseload plus urgent cases, and how you prioritized and met the deadlines.", u: "Timelines · Pressure · Organization" },
+  { t: "The setback", w: "WU · move to FIU", d: "A hard start in a new team (new systems, regulations, feedback). What you did to improve and the result.", u: "Resilience · Learning · Feedback" },
+  { t: "The helping hand", w: "WU · FIU", d: "A new colleague you helped ramp up with your notes and checklists.", u: "Teamwork · Mentoring" }
+];
+
+const opening = [
+  { n: 1, q: "Tell me about yourself.", alt: "Also: Walk me through your resume.", why: "<b>They evaluate:</b> your English (C1), energy, and whether you connect your background to client service. Formula: Past → Present → Why this role.",
+    quote: "I have over 12 years of experience serving clients in English. I started at Sykes, supporting AT&T customers in the U.S. by phone, which taught me to communicate clearly and stay calm in a high-volume environment. For the past ten years I've been at Western Union, a global financial services company. I started in Know Your Customer, reviewing identification and documents to open and maintain customer profiles. Then I was the first point of contact for clients in Consumer Reinstatement, handling their emails and coordinating with internal departments until each request was solved. For the last five years I've worked in the Financial Intelligence Unit, which made me very detail-oriented. Now I want to go back to working closely with clients, in a company that invests in training and growth, and that's why this role at Fisher is very exciting for me.",
+    short: "12+ years serving clients in English: U.S. customers by phone at Sykes, then ten years in financial services at Western Union: KYC documentation, first point of contact for clients by email, and now the Financial Intelligence Unit. I want to work directly with clients again and grow in the investment industry.",
+    avoid: "Telling your whole life story, personal details, or reading your CV line by line." },
+  { n: 2, q: "Why do you want to work at Fisher Investments?", why: "<b>They evaluate:</b> whether you researched them and want this job specifically.",
+    quote: "Three reasons. First, the role is about building relationships with clients and being their operational expert, which is what I enjoy most. Second, Fisher clearly invests in its people: the training on financial markets, the mentoring and the career paths. I want to grow in the investment industry, and this is the right place to start. Third, being one of the first employees in the new Costa Rica office is a unique opportunity to grow with the team.",
+    avoid: "Talking only about salary or benefits." },
+  { n: 3, q: "What do you know about Fisher Investments?", why: "<b>They evaluate:</b> preparation. Two or three specific facts are enough.",
+    quote: "Fisher is an independent investment adviser founded by Ken Fisher, and since 1995 it has specialized in serving high-net-worth private clients, mostly in the U.S. The clients' assets are held at large brokerage firms that act as custodians, and the Client Service Associates handle the operations between Fisher, the clients and those custodians. I also know you're opening a new office here in Heredia, and that your purpose is bettering the investment universe through great service. [Add one thing you saw on their website.]" },
+  { n: 4, q: "Why are you leaving Western Union after 10 years?", why: "<b>They evaluate:</b> that you're moving toward something positive.",
+    quote: "I've learned a lot at Western Union and I'm grateful for it. But my current role is focused on investigations, and what I enjoy most is working directly with clients, solving their problems and building relationships. This role gives me that, in an industry where I can keep learning and growing.",
+    avoid: "Anything negative about your manager, the company or your salary." },
+  { n: 5, q: "You don't have investment experience. Why should we consider you?", why: "<b>They evaluate:</b> confidence and willingness to learn. The posting says they hire from all backgrounds.",
+    quote: "It's true I haven't worked with investment accounts yet, but I've spent ten years in financial services handling financial accounts, documentation, compliance and money transfers, so the logic of the work is familiar to me. I also have a business degree with finance coursework. And I learn fast: each time I changed teams at Western Union, I had to learn new systems and regulations, and I did it quickly. I'm really looking forward to your training on financial markets." },
+  { n: 6, q: "Tell me about your education.", why: "<b>Important:</b> say it the same way every time, and make sure it matches the CV you sent to Fisher.",
+    quote: "I have a Bachelor's in Business Administration from Universidad Internacional de las Américas, with coursework in accounting, economics and finance. I'm also studying at LEAD University: [say your exact current programs: Master's in International Trade and Markets / Bachelor's in Data Science], and I'm taking Python, SQL and Excel training.",
+    avoid: "Contradicting your CV. If they ask about a difference, say: 'Let me clarify that, my current program is…'." },
+  { n: 7, q: "Why should we hire you?", why: "<b>They evaluate:</b> a confident summary with three reasons that match the posting.",
+    quote: "I bring three things this role needs. First, client communication in English, by phone and by email, for more than 12 years. Second, financial services operations: I know how to handle documentation, accounts and transfers accurately and on time, and how to coordinate with other departments. Third, I'm a fast learner who takes ownership. I'd be a reliable person to help build the new Costa Rica office." }
+];
+
+const behavioral = [
+  { title: "A · Client communication by phone and email", gw: "The posting says: communicate with high-net-worth clients by phone and email, be engaging, connect with a wide array of audiences.", items: [
+    { n: 8, q: "Tell me about a time you dealt with a difficult or upset client.", why: "<b>They evaluate:</b> calm under pressure, empathy, ownership and follow-through. Their clients are demanding.",
+      S: "At Western Union, on the Consumer Reinstatement team, a client wrote to us very upset because their account was blocked and they urgently needed to send money to their family.",
+      T: "My responsibility was to manage the request, get a decision, and communicate it professionally, even if the answer wasn't what they wanted.",
+      A: "First, I acknowledged their frustration and explained exactly what information I needed. Second, I prioritized the case and contacted the internal department directly. Third, I sent the client regular updates so they never felt ignored.",
+      R: "The case was resolved within our timeframe and the client thanked me for keeping them informed. I learned that clients handle a delay much better than silence.",
+      link: "A Fisher client worried about a transfer needs the same: acknowledge, act fast internally, and update them before they ask." },
+    { n: 9, q: "Give an example of when you communicated proactively, before the client asked.", why: "<b>They evaluate:</b> the service mindset Fisher calls 'unmatched service'.",
+      S: "In Reinstatement I managed many requests that depended on other departments and could take longer than expected.",
+      T: "Keep every client informed without waiting for them to chase me.",
+      A: "I tracked each request with its status and the date of my last contact. When a request was going to pass the expected date, I wrote to the client before the deadline with the reason and a new estimate.",
+      R: "Follow-up emails asking 'what's the status?' dropped noticeably, and clients felt taken care of.",
+      link: "For an account opening or a transfer at Fisher, I'd update the client at each step, not only at the end." },
+    { n: 10, q: "Tell me about a time you had to explain something complex to a client in simple terms.", why: "<b>They evaluate:</b> clarity. Clients will ask about forms, transfers and custodian processes.",
+      S: "At Sykes, a U.S. customer called because their AT&T service wasn't working and they weren't comfortable with technology.",
+      T: "I had to solve the problem and help them understand what to do without frustrating them.",
+      A: "I avoided technical words, explained one step at a time, asked them to confirm after each step, and summarized at the end what we did and what to do if it happened again.",
+      R: "The issue was solved on that call and the customer thanked me for my patience. Simple language and checking understanding work with any client.",
+      link: "Explaining which document a custodian needs, and why, works the same way." },
+    { n: 11, q: "Tell me about a time you had to deliver bad news to a client.", why: "<b>They evaluate:</b> honesty and how you protect the relationship.",
+      S: "We had to deny a reinstatement request for a client who had been waiting for a decision.",
+      T: "I had to communicate the decision clearly without damaging the relationship.",
+      A: "I wrote a clear and courteous message, explained the decision in simple terms without internal jargon, and told them what options they had next.",
+      R: "The client accepted the decision without escalating, and the relationship stayed respectful.",
+      link: "If a transfer is delayed because a document is missing, I'd tell the client early, explain why and give the next step." },
+    { n: 12, q: "Tell me about a time you built a good relationship with someone very different from you.", why: "<b>They evaluate:</b> 'connect with a wide array of audiences'. Their clients are often older, high-net-worth Americans.",
+      S: "At Western Union I served clients from many countries and backgrounds, in English, Spanish and Portuguese.",
+      T: "I had to adapt how I communicated so each client felt understood and respected.",
+      A: "I listened first, adapted my tone and level of detail to each person, used their name, and was patient with clients who weren't familiar with our processes.",
+      R: "I consistently received positive feedback from clients and my supervisors. Respect and patience build trust with anyone." }
+  ]},
+  { title: "B · Accounts, documentation and transfers", gw: "The posting says: establish and clear accounts, resolve documentation and transfer issues, operational tasks with custodians.", items: [
+    { n: 13, q: "Tell me about a time you found a problem with a client's documentation.", why: "<b>They evaluate:</b> attention to detail and how you fix it with the client. 'Not in good order' paperwork is daily work in this role.",
+      S: "As a KYC Associate at Western Union, I received a profile where [a document was missing / the ID data didn't match the information in the system].",
+      T: "I had to make sure the profile was complete and compliant before approving it.",
+      A: "I didn't approve it. I documented exactly what was missing or inconsistent, requested the correct document with clear instructions, and kept the case tracked so it didn't get lost while we waited.",
+      R: "The profile was completed correctly and approved only when it was compliant. Clear instructions to the client made the second submission right the first time.",
+      link: "At Fisher, if a custodian rejects a form, I'd tell the client exactly what to fix and how, so it doesn't bounce again." },
+    { n: 14, q: "Tell me about a time you resolved a problem with a money transfer.", why: "<b>They evaluate:</b> your transfer experience. It's directly in the posting.",
+      S: "At Western Union, [describe a real case: a transfer on hold, a client asking why their money hadn't arrived].",
+      T: "I had to find out what happened and get the client's transfer resolved.",
+      A: "I reviewed the transaction details and history, identified what was holding it, requested the information or document needed, coordinated with the right team and kept the client updated.",
+      R: "The transfer was released/resolved [in X days] and the client understood what happened. I learned to check every detail of a transfer before assuming the cause." },
+    { n: 15, q: "How do you make sure your work is accurate when you have a deadline?", alt: "Also: Tell me about a time you caught an error.", why: "<b>They evaluate:</b> 'maintain quality of work while sticking to a timeline'.",
+      S: "In the Financial Intelligence Unit we work in a maker-checker process. While checking a peer's case, I noticed [a discrepancy].",
+      T: "My role was to make sure the case was accurate before it was closed, without delaying the deadline.",
+      A: "I verified the information against the source records, confirmed the discrepancy, and returned the case with a clear note. For my own work, I compare key data against the source field by field and do a final check before submitting.",
+      R: "The case was corrected before closure and met the deadline. Accuracy comes from habits, not from rushing." }
+  ]},
+  { title: "C · Coordination and timelines", gw: "The posting says: coordinate client requests with multiple internal departments (portfolio management, sales, service), stick to a timeline.", items: [
+    { n: 16, q: "Tell me about a time a client request depended on another department.", why: "<b>They evaluate:</b> ownership across teams.",
+      S: "In Reinstatement, a client's request was waiting on another internal department for several days with no answer.",
+      T: "I owned the request from intake to decision, so it was my job to move it forward.",
+      A: "I followed up by email with a clear, specific question and a deadline. When there was still no answer, I contacted the department directly and involved my supervisor if needed. Meanwhile I kept the client informed.",
+      R: "We got the information and closed the request. I learned to follow up early and make my request easy to answer." },
+    { n: 17, q: "Tell me about a time you worked with several teams to solve one problem.", why: "<b>They evaluate:</b> coordination and communication inside the company.",
+      S: "[Use a real case where you needed information from more than one team at Western Union.]",
+      T: "I had to bring the information together to give the client one clear answer.",
+      A: "I identified who owned each part, asked each team for exactly what I needed, tracked the answers in one place, and gave the client one consolidated update.",
+      R: "The client got a complete answer instead of being passed between departments." },
+    { n: 18, q: "Tell me about a time you managed multiple priorities with tight deadlines.", why: "<b>They evaluate:</b> organization when many clients need you at once.",
+      S: "In the FIU I manage a daily caseload. One day I had my regular cases plus several urgent ones due the same day.",
+      T: "I had to finish everything on time without lowering quality.",
+      A: "I listed everything, sorted it by deadline and impact, handled the urgent cases first, grouped similar tasks, and told my supervisor early which case could be at risk.",
+      R: "I completed everything on time with no quality issues. A clear plan removes most of the pressure." },
+    { n: 19, q: "Tell me about a time you missed or almost missed a deadline.", why: "<b>They evaluate:</b> honesty and what you learned.",
+      S: "[Use a real, small example.]",
+      T: "I had to recover and make sure it didn't happen again.",
+      A: "I communicated early with my supervisor and the people affected, gave a realistic new time, finished the work, and changed my routine to review deadlines every morning.",
+      R: "The impact was minimal and it hasn't happened again." }
+  ]},
+  { title: "D · Learning, setbacks and teamwork", gw: "The posting says: overcome challenges and learn from setbacks, team-oriented environment, in-depth training and mentoring.", items: [
+    { n: 20, q: "Tell me about a setback and what you learned from it.", why: "<b>They evaluate:</b> resilience. This is literally in the posting: 'you overcome challenges and learn from your setbacks'.",
+      S: "When I moved to the Financial Intelligence Unit, the first weeks were hard: new systems, new regulations and a high quality standard. [Mention a real difficulty: slower than expected, feedback on a case.]",
+      T: "I needed to reach the expected productivity and quality.",
+      A: "I asked for specific feedback, built my own step-by-step guide for each procedure, practiced with real cases, and asked colleagues how they handled the hardest steps.",
+      R: "I reached the expected productivity in about [time] and kept good quality reviews. I learned that a setback is information about what to practice." },
+    { n: 21, q: "Tell me about a time you had to learn something new quickly.", why: "<b>They evaluate:</b> how you'll handle their training on financial markets.",
+      S: "Each time I changed teams at Western Union, from KYC to Reinstatement to the FIU, I had to learn new systems and procedures.",
+      T: "I needed to be productive quickly.",
+      A: "I took notes on every procedure, made my own guides, asked specific questions, and practiced until it was natural. Today I also study data analysis on my own.",
+      R: "I adapted quickly in each move. I'll use the same method with your training on investments." },
+    { n: 22, q: "Tell me about a time you helped a teammate.", why: "<b>They evaluate:</b> team-oriented work.",
+      S: "A new colleague joined our team in the FIU and was struggling with the volume.",
+      T: "I wanted to help them ramp up without affecting my own work.",
+      A: "I shared my notes and checklists, walked them through a few cases, and was available for questions.",
+      R: "They became independent faster and the team stayed on target." },
+    { n: 23, q: "Tell me about a time you handled confidential or sensitive information.", why: "<b>They evaluate:</b> discretion. High-net-worth clients trust Fisher with private data. Keep it general.",
+      S: "In AML and KYC I work every day with confidential client data and investigations.",
+      T: "My responsibility is to protect that information and follow strict policies.",
+      A: "I only access what I need for my work, I never share details outside the authorized channels, and I verify identity before discussing anything with a client.",
+      R: "I've handled sensitive information for ten years without any issue. Clients and regulators trust that discretion." }
+  ]}
+];
+
+const situational = [
+  ["A client calls upset because their account transfer is taking longer than expected.", "I'd listen and acknowledge, check the status and what's holding it, coordinate with the custodian or internal team, and give the client a clear next step and time. Then I'd call back before that time."],
+  ["A custodian rejects a form because a signature or field is missing.", "I'd contact the client right away, explain exactly what's missing and how to fix it, send clear instructions, track it, and resubmit as soon as it's complete."],
+  ["A client asks you for investment advice: 'Should I sell my stocks?'", "I'd be friendly but clear that I'm not the right person to give advice, and connect them with their Investment Counselor or the right team, setting a time for the call."],
+  ["A client calls and you can't answer their question.", "I wouldn't guess. I'd tell them I'll confirm with the right team and give them a time, then follow up on time."],
+  ["Two clients need urgent help at the same time.", "I'd evaluate the deadlines and impact, give both a realistic time, work on the most urgent first and ask my team for help if needed."],
+  ["A client wants to discuss their account but you can't verify their identity.", "I'd politely explain that for their protection I need to verify identity first, and follow the procedure. I wouldn't share information until it's verified."],
+  ["You made a mistake on a client's form that delayed their request.", "I'd tell my manager and the client honestly, fix it right away, give a new timeline, and add that check to my routine."],
+  ["A client is unhappy with how their portfolio performed and is angry on the phone.", "I'd stay calm, listen fully and acknowledge their concern, and connect them with their Investment Counselor, who can talk about performance. I'd document the call."],
+  ["You receive a request that needs portfolio management and service to act.", "I'd identify what each team needs to do, send each a clear request with the deadline, track it, and give the client one consolidated update."],
+  ["An older client is confused about the documents they need to send.", "I'd be patient, explain one document at a time in simple words, confirm they understood, send a written summary by email, and follow up."]
+];
+
+const vocab = [
+  ["High-net-worth (HNW) client", "A client with significant investable assets.", "I'd treat each high-net-worth client with personal attention."],
+  ["Investment adviser / fiduciary", "A firm that manages money for clients and must act in their best interest.", ""],
+  ["Investment Counselor (IC)", "Fisher's relationship role that talks to clients about their portfolio and goals.", "For investment questions, I'd connect the client with their Investment Counselor."],
+  ["Portfolio management", "The team that decides how client assets are invested.", ""],
+  ["Custodian", "The brokerage firm that holds the client's assets (for example, Charles Schwab or Fidelity).", "I'd coordinate with the custodian to clear the account."],
+  ["Brokerage account", "An investment account held at a brokerage firm.", ""],
+  ["Account opening / establishing an account", "Completing forms and verification so a new account is created.", ""],
+  ["Clear an account", "Get an account fully approved and ready, with all documents in good order.", ""],
+  ["In good order (IGO) / Not in good order (NIGO)", "Paperwork that is complete and correct / that has errors or missing items.", "My goal is that every form is in good order the first time."],
+  ["Account transfer (ACAT)", "Moving assets from one brokerage firm to another.", "Transfer issues often come from a name or account number that doesn't match."],
+  ["IRA / Roth IRA", "U.S. individual retirement accounts with tax benefits.", ""],
+  ["401(k) rollover", "Moving money from an employer retirement plan into an IRA.", ""],
+  ["Distribution / withdrawal", "Taking money out of an account.", ""],
+  ["Wire transfer / ACH", "Fast bank transfer / standard U.S. electronic bank transfer.", ""],
+  ["Beneficiary", "The person who receives the assets if the account owner dies.", ""],
+  ["Trust account", "An account owned by a trust, managed by a trustee.", ""],
+  ["Power of attorney (POA)", "Legal authority for someone to act for another person.", ""],
+  ["Medallion signature guarantee", "A special bank stamp that guarantees a signature for some transfers.", ""],
+  ["KYC / AML", "Know Your Customer / Anti-Money Laundering: rules you already know well.", "My KYC background helps me understand account opening requirements."],
+  ["Statement", "The periodic report of an account's holdings and activity.", ""]
+];
+
+const other = [
+  { n: 24, q: "What are your strengths?", why: "<b>Tip:</b> three that match the posting, each with a quick proof.",
+    quote: "First, communication: I've served clients in English by phone and email for more than 12 years. Second, accuracy: I've worked for years in a maker-checker process where errors aren't acceptable. Third, ownership: I follow every request until it's closed, even when it depends on other teams." },
+  { n: 25, q: "What is your biggest weakness?", why: "<b>Tip:</b> a real weakness plus what you're doing about it.",
+    quote: "I don't have direct experience with investment accounts yet, so I've started learning the basics on my own, and I'm excited about your training. Also, I used to take too much on myself instead of asking for help. I've learned to raise my hand early when a deadline is at risk." },
+  { n: 26, q: "Where do you see yourself in 5 years?", why: "<b>Tip:</b> show you want to grow at Fisher. The posting calls it a jumping-off point.",
+    quote: "I see myself as an expert CSA who mentors new team members in the Costa Rica office, and growing into a team lead role or another area at Fisher where I can keep working with clients." },
+  { n: 27, q: "How do you handle stress?", quote: "I stay organized. When there's a lot of pressure, I write down everything pending, prioritize by deadline and impact, and communicate early if something is at risk. I'm used to high-volume environments from Sykes and Western Union." },
+  { n: 28, q: "How do you feel about working in the office every day?", quote: "That works well for me. I like working in an open, team-oriented environment, especially while learning, because I can ask questions and learn from experienced colleagues." },
+  { n: 29, q: "Are you comfortable talking to U.S. clients on the phone all day?", quote: "Yes. I did it for two years at Sykes with AT&T customers, and I enjoy it. I'm comfortable with U.S. accents and business hours." },
+  { n: 30, q: "What are your salary expectations?", why: "<b>Tip:</b> the posting doesn't show a range. Give a range and stay flexible.",
+    quote: "Based on my experience and the market for this type of role, I'm looking for around [₡1,000,000] gross per month, but I'm open to discussing the full package. I really value the benefits and training you offer." },
+  { n: 31, q: "When can you start?", quote: "I'd like to give Western Union proper notice, so I could start once my notice period ends, about [one month]." }
+];
+
+const finalItems = [
+  "Write the real details of each story in the Story bank (numbers, dates)",
+  "Decide exactly how you'll describe your education (Q6) and check the CV you sent to Fisher",
+  "Practice Q1 (Tell me about yourself) out loud until it takes under 2 minutes",
+  "Answer every behavioral question out loud in Practice mode",
+  "Do the practice quiz at least twice",
+  "Review the situational table and the vocabulary",
+  "Visit fisherinvestments.com and write down one thing that caught your attention",
+  "Choose 3 questions to ask them",
+  "Speak English for 10 minutes before the interview",
+  "Confirm time, format and interviewer's name; test camera and internet or plan the route",
+  "Prepare clothes, CV, notebook and pen",
+  "Send the thank-you email within 24 hours"
+];
+
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const done = store.get("fisher-done-v2", {});
+
+function card(item) {
+  const el = document.createElement("article");
+  el.className = "card" + (done["q" + item.n] ? " done" : "");
+  const body = item.quote
+    ? `<p class="quote">${F(item.quote)}</p>`
+    : ["S", "T", "A", "R"].map(L => `<div class="row"><span class="l ${L}">${L}</span><p>${F(item[L])}</p></div>`).join("");
+  el.innerHTML = `
+    <div class="q">
+      <span class="qnum">Q${item.n}</span>
+      <div class="qtext">${item.q}${item.alt ? `<span class="qalt">${item.alt}</span>` : ""}</div>
+      <label class="check"><input type="checkbox" id="chk-q${item.n}" ${done["q" + item.n] ? "checked" : ""}> Practiced</label>
+    </div>
+    ${item.why ? `<p class="why">${item.why}</p>` : ""}
+    <button class="reveal" type="button">Show answer</button>
+    <div class="ans">${body}
+      ${item.short ? `<p class="short"><b>30-second version</b>${F(item.short)}</p>` : ""}
+      ${item.link ? `<p class="link"><b>Connect to this role:</b> ${F(item.link)}</p>` : ""}
+      ${item.avoid ? `<p class="avoid"><b>Avoid:</b> ${item.avoid}</p>` : ""}
+    </div>`;
+  el.querySelector("input").addEventListener("change", e => {
+    done["q" + item.n] = e.target.checked; store.set("fisher-done-v2", done);
+    el.classList.toggle("done", e.target.checked);
+  });
+  el.querySelector(".reveal").addEventListener("click", () => el.classList.add("open"));
+  return el;
+}
+
+document.getElementById("g-fit").innerHTML = fit.map(([a, b, c]) => `<tr><td>${a}</td><td>${b}</td><td><span class="story">${c}</span></td></tr>`).join("");
+document.getElementById("g-stories").innerHTML = stories.map(s => `<div><h4>${s.t}</h4><span class="where">${s.w}</span><p>${F(s.d)}</p><p class="uses">Use for: ${s.u}</p></div>`).join("");
+
+const gOpen = document.getElementById("g-opening");
+opening.forEach(i => gOpen.appendChild(card(i)));
+
+const gBeh = document.getElementById("g-behavioral");
+behavioral.forEach(g => {
+  const wrap = document.createElement("div"); wrap.className = "group";
+  wrap.innerHTML = `<h3 class="group-title">${g.title}</h3><p class="group-why">${g.gw}</p>`;
+  g.items.forEach(i => wrap.appendChild(card(i)));
+  gBeh.appendChild(wrap);
+});
+
+document.getElementById("g-situational").innerHTML = situational.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("");
+document.getElementById("g-vocab").innerHTML = vocab.map(([a, b, c]) => `<div><dt>${a}</dt><dd>${b}${c ? `<i>"${c}"</i>` : ""}</dd></div>`).join("");
+
+const gOther = document.getElementById("g-other");
+other.forEach(i => gOther.appendChild(card(i)));
+
+const fin = store.get("fisher-final-v2", {});
+const gFin = document.getElementById("g-final");
+function updateProgress() {
+  const n = finalItems.filter((_, i) => fin[i]).length;
+  document.getElementById("progress").textContent = `${n} of ${finalItems.length} done`;
+  document.getElementById("meter").style.width = (n / finalItems.length * 100) + "%";
+}
+finalItems.forEach((t, i) => {
+  const li = document.createElement("li");
+  li.innerHTML = `<label><input type="checkbox" id="fin-${i}" ${fin[i] ? "checked" : ""}><span>${F(t)}</span></label>`;
+  li.querySelector("input").addEventListener("change", e => { fin[i] = e.target.checked; store.set("fisher-final-v2", fin); updateProgress(); });
+  gFin.appendChild(li);
+});
+updateProgress();
+
+const btn = document.getElementById("practice");
+function setPractice(on) {
+  document.body.classList.toggle("practice", on);
+  btn.setAttribute("aria-pressed", String(on));
+  btn.textContent = on ? "Practice mode: on" : "Practice mode";
+  if (!on) document.querySelectorAll(".card.open").forEach(c => c.classList.remove("open"));
+  store.set("fisher-practice", on);
+}
+btn.addEventListener("click", () => setPractice(!document.body.classList.contains("practice")));
+setPractice(store.get("fisher-practice", false));
+
+const copyBtn = document.getElementById("copyEmail");
+copyBtn.addEventListener("click", () => {
+  const text = document.getElementById("email").textContent;
+  const fallback = () => {
+    const r = document.createRange(); r.selectNodeContents(document.getElementById("email"));
+    const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    copyBtn.textContent = "Selected. Press Ctrl+C / Cmd+C";
+  };
+  try {
+    navigator.clipboard.writeText(text).then(() => { copyBtn.textContent = "Copied"; setTimeout(() => copyBtn.textContent = "Copy email", 2000); }, fallback);
+  } catch (e) { fallback(); }
+});
+
+/* ---------- Adaptive quiz ---------- */
+const SK = {
+  star: { n: "STAR method", h: "#star" },
+  client: { n: "Client communication", h: "#behavioral" },
+  documents: { n: "Accounts and documents", h: "#behavioral" },
+  coordination: { n: "Coordination and timelines", h: "#behavioral" },
+  fisher: { n: "Fisher and the role", h: "#company" },
+  situational: { n: "Judgment scenarios", h: "#situational" },
+  interview: { n: "Interview strategy", h: "#opening" },
+  vocab: { n: "Wealth vocabulary", h: "#vocab" },
+  english: { n: "Interview English", h: "#phrases" }
+};
+
+// [topic, question, best answer, [other options], explanation]
+const QB = [
+  ["star","In a STAR answer, which part should take the most time?","Action: the specific steps you took",["Situation: the background and context","Task: what your responsibility was","Result: the final outcome"],"Action is about 60% of the answer. It's where the interviewer sees your skills."],
+  ["star","'My responsibility was to get a decision and communicate it to the client.' Which STAR part is this?","Task",["Situation","Action","Result"],"It describes what you were responsible for, so it's the Task."],
+  ["star","'As a result, the case was closed in 2 days and the client thanked me.' Which STAR part is this?","Result",["Action","Task","Situation"],"An outcome with a number is a strong Result."],
+  ["star","'First, I acknowledged the client's frustration. Then I contacted the department.' Which STAR part is this?","Action",["Task","Situation","Result"],"Specific steps you took are the Action."],
+  ["star","'At Sykes, a U.S. customer called because their service wasn't working.' Which STAR part is this?","Situation",["Task","Action","Result"],"Where, when and the context make up the Situation."],
+  ["star","Which Result sentence is the strongest?","The issue was solved on the first call and the customer thanked me.",["It went well in the end.","We all worked hard.","I think the customer was happy."],"Strong results are specific."],
+  ["star","Which Action sentence is the strongest?","I explained each step and asked the client to confirm before moving on.",["We explained things to the client.","Usually we explain things.","The process is to explain."],"Use 'I' and a specific past action."],
+  ["star","What is the ideal length for a STAR answer?","About 1.5 to 2 minutes",["About 30 seconds","4 to 5 minutes","As long as it takes"],"Long enough to show detail, short enough to keep attention."],
+
+  ["client","A client calls very upset. What is the best first step?","Listen and acknowledge their frustration, then explain what you'll do next",["Explain the policy right away","Transfer them immediately","Put them on hold to check"],"Acknowledging first calms the client."],
+  ["client","What is the best way to deliver bad news to a client?","Early, clearly, and with the next step",["Wait until they ask","Blame the custodian","Keep it vague"],"Early and clear protects the relationship."],
+  ["client","What does 'proactive communication' mean?","Updating the client before they have to ask",["Answering quickly when they call","Sending a monthly newsletter","Calling only when there's a problem"],"Fisher calls it 'unmatched service'."],
+  ["client","How should you explain a complex process to a client?","Simple words, one step at a time, and confirm they understood",["Use the technical terms so it sounds professional","Send them the full policy document","Explain it fast to save time"],"Clarity builds trust."],
+  ["client","An older client is confused about forms. Best approach?","Be patient, explain one document at a time and send a written summary",["Tell them to ask a family member","Send all the forms with no explanation","Rush to finish the call"],"Patience and written follow-up help every audience."],
+  ["client","Which phrase sounds most professional on a client call?","Here's what I'll do next, and I'll update you by 3 p.m.",["I'll see what I can do.","That's not my department.","Call back later."],"A clear next step and a time."],
+
+  ["documents","A custodian rejects a form because a signature is missing. What do you do?","Contact the client, explain exactly what to fix, track it and resubmit",["Sign it yourself","Wait for the client to notice","Close the request"],"Never fix a client's signature yourself; guide them."],
+  ["documents","What does NIGO mean?","Not in good order: paperwork with errors or missing items",["New investment growth opportunity","National investment guarantee order","Never in good order"],"The goal is paperwork in good order the first time."],
+  ["documents","What is an ACAT?","A transfer of assets from one brokerage firm to another",["A type of retirement account","A tax form","A client complaint"],"Account transfers are part of this role."],
+  ["documents","Why is your KYC experience valuable for this role?","Account opening requires verifying identity and documents, which you've done for years",["It isn't relevant","Because Fisher investigates fraud","Because KYC is a sales skill"],"This is your strongest bridge to the role."],
+  ["documents","Best habit to keep accuracy under a deadline?","Compare key data against the source before submitting",["Submit first and check later","Type from memory","Skip the review when busy"],"Accuracy comes from habits."],
+  ["documents","A transfer is delayed. What do you check first?","The transfer details and status to find what's holding it",["Nothing, just wait","Ask the client to try another bank","Cancel and start over"],"Find the cause before acting."],
+
+  ["coordination","A client request needs portfolio management and service. What do you do?","Send each team a clear request with a deadline, track it, give the client one update",["Let the client call each team","Wait for the teams to coordinate","Only contact one team"],"You own the request end to end."],
+  ["coordination","Another department doesn't answer your request. What do you do?","Follow up with a specific question and deadline, then escalate if needed",["Wait","Close the request","Tell the client it's not your fault"],"Ownership means moving it forward."],
+  ["coordination","Two clients need urgent help at the same time.","Prioritize by impact, give both a realistic time, ask for help if needed",["Help the friendliest first","Ignore one","Promise both immediate answers"],"Be realistic and communicate."],
+  ["coordination","When should you tell your manager a deadline is at risk?","As soon as you see the risk",["After you miss it","Only if the client complains","Never"],"Early communication gives time to help."],
+
+  ["fisher","Fisher Investments specializes in…","Serving high-net-worth private clients",["Retail banking","Insurance","Credit cards"],"Since 1995, mainly U.S. clients."],
+  ["fisher","Who holds the clients' assets?","Large brokerage firms acting as custodians",["Fisher's own bank","The Costa Rica office","The clients at home"],"CSAs work between Fisher, clients and custodians."],
+  ["fisher","What is special about this opening in Costa Rica?","It's a new office and you'd be one of the first employees",["It's a remote role","It's a sales role","It's a temporary role"],"Show you want to grow with the office."],
+  ["fisher","Do you need a finance background for this role?","No, they hire from all backgrounds and give in-depth training",["Yes, a finance degree is required","Yes, a stockbroker license","Only for the first year"],"Show eagerness to learn."],
+  ["fisher","What English level does the posting require?","C1 or above",["B1","A2","No requirement"],"You're C1. Show it with clear, calm speech."],
+  ["fisher","Is the role remote, hybrid or in office?","In office",["Remote","Hybrid","Rotating"],"Say it works well for you."],
+  ["fisher","Who supports you while you learn?","A mentor: an experienced CSA",["Nobody","Only HR","The clients"],"The posting highlights mentoring."],
+
+  ["situational","A client asks: 'Should I sell my stocks?' What do you say?","I'm not the right person to give advice, but I'll connect you with your Investment Counselor",["Yes, the market is risky","No, hold them","Whatever you think is best"],"CSAs don't give investment advice."],
+  ["situational","You can't verify a caller's identity. What do you do?","Politely explain you must verify first and don't share information",["Share basic details","Trust them if they sound sure","Hang up"],"Protecting client data is essential."],
+  ["situational","You made a mistake on a client's form. Best action?","Tell your manager and the client, fix it, give a new timeline",["Hide it","Blame the custodian","Wait to see if anyone notices"],"Honesty and speed protect trust."],
+  ["situational","A client is angry about portfolio performance.","Listen, acknowledge, and connect them with their Investment Counselor",["Explain the market yourself","Agree that Fisher did badly","Transfer without context"],"Performance talks belong to the Investment Counselor."],
+  ["situational","You don't know the answer to a client's question.","Say you'll confirm with the right team and give a time to call back",["Guess","Say it's not your job","Tell them to search online"],"Never guess with a client's money."],
+
+  ["interview","How should you answer 'Tell me about yourself'?","Past → Present → Why this role, under 2 minutes",["Your life story","Read your CV","Your hobbies"],"Professional and connected to client service."],
+  ["interview","They ask why you want to leave an AML role. Best angle?","You want to work directly with clients again and grow in investments",["Your salary is low","You don't like your boss","You're bored"],"Move toward something positive."],
+  ["interview","You don't have investment experience. What do you say?","Not yet, but I have ten years in financial services and I learn fast",["I've traded stocks a lot","Investments are easy","It's not important"],"Honest plus a bridge."],
+  ["interview","Can you share details of investigations in your stories?","No, keep them general and confidential",["Yes, with names","Yes, if they ask","Only amounts"],"Discretion is a strength."],
+  ["interview","At the end, they ask if you have questions. Best answer?","Ask two or three prepared questions about the role",["No, everything is clear","Only about salary","When do I get a raise?"],"Always ask, end with next steps."],
+
+  ["vocab","What is a high-net-worth client?","A client with significant investable assets",["A new client","A client with debt","A corporate client"],"Fisher's main clients."],
+  ["vocab","What is a custodian?","The firm that holds the client's assets",["A security guard","An accountant","A type of fund"],"For example, a large brokerage firm."],
+  ["vocab","What is an IRA?","A U.S. individual retirement account",["An insurance policy","A tax penalty","A bank loan"],"Common account type for U.S. clients."],
+  ["vocab","What is a 401(k) rollover?","Moving money from an employer plan into an IRA",["Paying taxes early","Closing an account","A loan from the bank"],"Frequent client request."],
+  ["vocab","What is a beneficiary?","The person who receives assets if the owner dies",["The account owner","The adviser","The custodian"],"Clients often update beneficiaries."],
+  ["vocab","What does 'in good order' mean?","Paperwork that is complete and correct",["A good client","A fast transfer","A positive return"],"Opposite of NIGO."],
+
+  ["english","You didn't understand the question. What do you say?","Could you repeat the question, please?",["What?","Repeat.","I don't know."],"Polite and natural."],
+  ["english","Best phrase to buy time:","That's a great question. Let me think of a good example.",["Wait.","No idea.","Next question."],"A short pause is normal."],
+  ["english","Which sentence is correct?","I have worked at Western Union for ten years.",["I am working at Western Union since ten years.","I work at Western Union since ten years.","I have work at Western Union for ten years."],"Present perfect + for + period."],
+  ["english","Which sentence is correct?","I'm looking forward to hearing from you.",["I'm looking forward to hear from you.","I look forward hear from you.","I'm looking forward for hearing you."],"Looking forward to + verb-ing."],
+  ["english","Best way to show empathy to a client:","I completely understand how important this is for you.",["Calm down.","That's your problem.","It is what it is."],"Acknowledge before solving."]
+];
+
+const bank = QB.map((r, i) => ({ id: i, skill: r[0], q: r[1], a: r[2], w: r[3], why: r[4] }));
+document.getElementById("qz-total").textContent = bank.length;
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const qstats = store.get("fisher-quiz-stats", {});
+const qmissed = store.get("fisher-quiz-missed", {});
+const app = document.getElementById("quiz-app");
+const setup = { skill: "all", len: 10 };
+let S = null;
+
+function renderSetup() {
+  S = null;
+  const nm = Object.keys(qmissed).length;
+  const chips = [["all", "All topics", bank.length]].concat(Object.entries(SK).map(([k, v]) => [k, v.n, bank.filter(b => b.skill === k).length]));
+  app.innerHTML = `
+    <div class="qz-setup">
+      <div><p class="qz-label">Topic</p><div class="chips">${chips.map(([k, n, c]) => `<button type="button" class="chip" data-skill="${k}" aria-pressed="${setup.skill === k}">${n} <span class="cnt">${c}</span></button>`).join("")}</div></div>
+      <div><p class="qz-label">Number of questions</p><div class="chips">${[10, 20, 0].map(n => `<button type="button" class="chip" data-len="${n}" aria-pressed="${setup.len === n}">${n || "All"}</button>`).join("")}</div></div>
+      <div class="qz-actions">
+        <button type="button" class="btn primary" id="qz-start">Start quiz</button>
+        <button type="button" class="btn" id="qz-weak">Practice weak areas</button>
+        <button type="button" class="btn" id="qz-missed" ${nm ? "" : "disabled"}>Review my mistakes (${nm})</button>
+      </div>
+      <p class="qz-note">When you miss a question you get a similar question on the same topic right away, and the one you missed comes back a few questions later with the options in a new order. "Practice weak areas" picks the topics where your score is lowest or that you haven't tried yet.</p>
+    </div>`;
+  app.querySelectorAll("[data-skill]").forEach(b => b.onclick = () => { setup.skill = b.dataset.skill; renderSetup(); });
+  app.querySelectorAll("[data-len]").forEach(b => b.onclick = () => { setup.len = +b.dataset.len; renderSetup(); });
+  app.querySelector("#qz-start").onclick = () => {
+    let pool = shuffle(bank.filter(b => setup.skill === "all" || b.skill === setup.skill));
+    if (setup.len) pool = pool.slice(0, setup.len);
+    startQuiz(pool.map(b => b.id));
+  };
+  app.querySelector("#qz-weak").onclick = () => {
+    const ranked = Object.keys(SK).map(k => { const s = qstats[k]; return [k, s && s.a ? s.c / s.a : -1]; }).sort((x, y) => x[1] - y[1]);
+    const pick = ranked.slice(0, 3).map(r => r[0]);
+    startQuiz(shuffle(bank.filter(b => pick.includes(b.skill))).slice(0, 10).map(b => b.id));
+  };
+  if (nm) app.querySelector("#qz-missed").onclick = () => startQuiz(shuffle(Object.keys(qmissed).map(Number)));
+}
+
+function startQuiz(ids) {
+  S = { queue: ids.map(id => ({ id, kind: "new" })), i: 0, asked: new Set(), log: [], extra: 0, streak: 0 };
+  renderQ();
+  app.scrollIntoView({ block: "start" });
+}
+
+function scoreHtml() {
+  const ok = S.log.filter(l => l.ok).length;
+  return `<span class="okc">✓ ${ok}</span> <span class="noc">✗ ${S.log.length - ok}</span>${S.streak >= 3 ? ` <span class="streak">· ${S.streak} in a row</span>` : ""}`;
+}
+
+function renderQ() {
+  const it = S.queue[S.i], q = bank[it.id];
+  S.opts = shuffle([q.a].concat(q.w));
+  S.answered = false;
+  const badge = it.kind === "similar" ? `<span class="badge sim">Similar question</span>` : it.kind === "retry" ? `<span class="badge retry">Second chance</span>` : "";
+  app.innerHTML = `
+    <div class="qz-top"><span class="qz-count">Question ${S.i + 1} of ${S.queue.length}</span><span class="qz-score">${scoreHtml()}</span></div>
+    <div class="meter qz-meter"><i style="width:${S.i / S.queue.length * 100}%"></i></div>
+    <div class="qz-tags"><span class="tag">${SK[q.skill].n}</span>${badge}</div>
+    <h3 class="qz-q" tabindex="-1">${esc(q.q)}</h3>
+    <div class="opts">${S.opts.map((o, k) => `<button type="button" class="opt" data-k="${k}"><span class="k">${"ABCD"[k]}</span><span>${esc(o)}</span></button>`).join("")}</div>
+    <div class="fb" id="qz-fb" hidden></div>
+    <div class="qz-foot"><button type="button" class="linkbtn" id="qz-quit">End quiz and see results</button><span>Keyboard: 1–4 to answer, Enter for next</span></div>`;
+  app.querySelectorAll(".opt").forEach(b => b.onclick = () => answer(+b.dataset.k));
+  app.querySelector("#qz-quit").onclick = renderEnd;
+}
+
+function answer(k) {
+  if (!S || S.answered) return;
+  S.answered = true;
+  const it = S.queue[S.i], q = bank[it.id], ok = S.opts[k] === q.a;
+  const st = qstats[q.skill] || (qstats[q.skill] = { c: 0, a: 0 });
+  st.a++; if (ok) st.c++;
+  store.set("fisher-quiz-stats", qstats);
+  if (ok) delete qmissed[q.id]; else qmissed[q.id] = true;
+  store.set("fisher-quiz-missed", qmissed);
+  S.log.push({ id: q.id, ok });
+  S.asked.add(q.id);
+  S.streak = ok ? S.streak + 1 : 0;
+
+  let added = "";
+  if (!ok && S.extra < 20) {
+    const upcoming = new Set(S.queue.slice(S.i + 1).map(x => x.id));
+    const sims = bank.filter(b => b.skill === q.skill && b.id !== q.id && !S.asked.has(b.id) && !upcoming.has(b.id));
+    if (sims.length) {
+      S.queue.splice(S.i + 1, 0, { id: sims[Math.floor(Math.random() * sims.length)].id, kind: "similar" });
+      S.extra++; added = "Next: a similar question on the same topic. ";
+    }
+    if (it.kind !== "retry") {
+      S.queue.splice(Math.min(S.i + 4, S.queue.length), 0, { id: q.id, kind: "retry" });
+      S.extra++; added += "This question will come back in a few turns.";
+    }
+  }
+
+  app.querySelectorAll(".opt").forEach((b, i) => {
+    b.disabled = true;
+    if (S.opts[i] === q.a) b.classList.add("correct");
+    else if (i === k) b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+  app.querySelector(".qz-score").innerHTML = scoreHtml();
+  app.querySelector(".qz-count").textContent = `Question ${S.i + 1} of ${S.queue.length}`;
+  const fb = app.querySelector("#qz-fb");
+  fb.hidden = false;
+  fb.className = "fb " + (ok ? "ok" : "no");
+  fb.innerHTML = `
+    <p class="fb-h">${ok ? "Correct" : "Not quite"}</p>
+    ${ok ? "" : `<p><strong>Best answer:</strong> ${esc(q.a)}</p>`}
+    ${q.why ? `<p>${esc(q.why)}</p>` : ""}
+    ${added ? `<p class="fb-next">${added}</p>` : ""}
+    ${ok ? "" : `<p><a href="${SK[q.skill].h}">Review this topic in the guide</a></p>`}
+    <button type="button" class="btn primary" id="qz-next">${S.i + 1 < S.queue.length ? "Next question" : "See results"}</button>`;
+  const nb = app.querySelector("#qz-next");
+  nb.onclick = next;
+  nb.focus({ preventScroll: true });
+  renderMastery();
+}
+
+function next() {
+  if (!S) return;
+  S.i++;
+  if (S.i >= S.queue.length) renderEnd(); else renderQ();
+}
+
+function renderEnd() {
+  if (!S || !S.log.length) { renderSetup(); return; }
+  const n = S.log.length, ok = S.log.filter(l => l.ok).length, pct = Math.round(ok / n * 100);
+  const msg = pct >= 85 ? "Excellent. You're ready on these topics." : pct >= 60 ? "Good work. Review the questions below and try your mistakes again." : "Keep practicing. Read the guide sections for these topics, then retry your mistakes.";
+  const last = {};
+  S.log.forEach(l => { last[l.id] = l.ok; });
+  const stillMissed = Object.keys(last).filter(id => !last[id]).map(Number);
+  const everMissed = [...new Set(S.log.filter(l => !l.ok).map(l => l.id))];
+  app.innerHTML = `
+    <p class="qz-label">Your result</p>
+    <p class="end-score">${pct}%</p>
+    <p class="end-msg">${ok} correct out of ${n} answers. ${msg}</p>
+    ${everMissed.length ? `<p class="qz-label">Questions to review</p><ul class="end-list">${everMissed.map(id => `<li>${esc(bank[id].q)}<b>${esc(bank[id].a)}</b></li>`).join("")}</ul>` : `<p class="end-msg">No mistakes in this round.</p>`}
+    <div class="qz-actions">
+      ${everMissed.length ? `<button type="button" class="btn primary" id="qz-retry">Practice these ${everMissed.length} again</button>` : ""}
+      <button type="button" class="btn${everMissed.length ? "" : " primary"}" id="qz-new">New quiz</button>
+    </div>`;
+  const r = app.querySelector("#qz-retry");
+  if (r) r.onclick = () => startQuiz(shuffle(everMissed));
+  app.querySelector("#qz-new").onclick = renderSetup;
+  S = null;
+  renderMastery();
+  app.scrollIntoView({ block: "start" });
+}
+
+let resetArmed = false;
+function renderMastery() {
+  const el = document.getElementById("quiz-mastery");
+  const rows = Object.entries(SK).map(([k, v]) => {
+    const s = qstats[k];
+    const p = s && s.a ? Math.round(s.c / s.a * 100) : null;
+    const color = p === null ? "var(--line)" : p >= 80 ? "var(--ok)" : p >= 60 ? "var(--y)" : "var(--bad-fg)";
+    return `<div class="ms-row"><a href="${v.h}">${v.n}</a><div class="ms-bar"><i style="width:${p || 0}%;background:${color}"></i></div><span class="ms-val">${p === null ? "Not tried yet" : `${p}% · ${s.c}/${s.a}`}</span></div>`;
+  }).join("");
+  const total = Object.values(qstats).reduce((t, s) => t + s.a, 0);
+  el.innerHTML = `<div class="ms">${rows}</div>
+    <div class="ms-foot"><span>${total} answers in total. Green: 80% or more. Saved in this browser.</span>
+    <button type="button" class="linkbtn" id="qz-reset">${resetArmed ? "Click again to erase all quiz progress" : "Reset quiz progress"}</button></div>`;
+  el.querySelector("#qz-reset").onclick = () => {
+    if (!resetArmed) { resetArmed = true; renderMastery(); return; }
+    resetArmed = false;
+    Object.keys(qstats).forEach(k => delete qstats[k]);
+    Object.keys(qmissed).forEach(k => delete qmissed[k]);
+    store.set("fisher-quiz-stats", qstats); store.set("fisher-quiz-missed", qmissed);
+    renderMastery(); if (!S) renderSetup();
+  };
+}
+
+document.addEventListener("keydown", e => {
+  if (!S || !app.querySelector("#qz-fb")) return;
+  const r = app.getBoundingClientRect();
+  if (r.bottom < 0 || r.top > window.innerHeight) return;
+  const k = "1234".indexOf(e.key);
+  if (!S.answered && k >= 0 && k < S.opts.length) { e.preventDefault(); answer(k); }
+  else if (S.answered && e.key === "Enter" && document.activeElement?.id !== "qz-next") { e.preventDefault(); next(); }
+});
+
+renderSetup();
+renderMastery();
+
+const bc = document.getElementById("barcode");
+[3,1,2,1,1,3,2,1,1,2,3,1,1,1,2,2,1,3,1,2,1,1,2,3,1,2,1,1,3,1,2,2,1,1,3,1,2,1,1,2,3,1,1,2,1,3,1,1,2,1]
+  .forEach((w, i) => { const s = document.createElement("span"); s.style.width = w + "px"; if (i % 2) s.style.background = "transparent"; bc.appendChild(s); });
+</script>
+</body>
+</html>
